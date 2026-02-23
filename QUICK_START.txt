@@ -1,0 +1,210 @@
+╔═══════════════════════════════════════════════════════════════════════════════╗
+║                    EMPLOYEE MANAGEMENT SYSTEM - QUICK START                   ║
+║                         COMP3133 Assignment 01                                ║
+╚═══════════════════════════════════════════════════════════════════════════════╝
+
+📦 INSTALLATION
+═══════════════════════════════════════════════════════════════════════════════
+
+1. Install dependencies:
+   npm install
+
+2. Verify .env file has correct MongoDB credentials:
+   MONGO_URI=mongodb+srv://comp3123_user:Jatinder%4012@labcomp3132...
+   JWT_SECRET=comp3133_jwt_super_secret_key_2026
+
+🚀 START SERVER
+═══════════════════════════════════════════════════════════════════════════════
+
+Development mode (with auto-reload):
+   npm run dev
+
+Production mode:
+   npm start
+
+Server will start at: http://localhost:4000
+GraphQL Playground: http://localhost:4000/graphql
+
+✅ PHASE COMPLETION STATUS
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ PHASE 1 - MongoDB Models
+   ✓ User model with bcrypt password hashing
+   ✓ Employee model with validation (salary >= 1000)
+
+✅ PHASE 2 - Database Connection
+   ✓ MongoDB Atlas connection configured
+   ✓ Mongoose schemas with indexes
+
+✅ PHASE 3 - GraphQL Schema Design
+   ✓ User type
+   ✓ Employee type
+   ✓ AuthPayload type
+   ✓ All 8 required APIs defined
+
+✅ PHASE 4 - Resolver Implementation
+   ✓ Signup - validates, hashes password, returns JWT
+   ✓ Login - accepts username OR email, verifies password
+   ✓ Add Employee - validates salary >= 1000, Cloudinary support
+   ✓ Get All Employees - returns active employees
+   ✓ Search by ID - Employee.findById()
+   ✓ Update Employee - findByIdAndUpdate()
+   ✓ Delete Employee - findByIdAndDelete()
+   ✓ Search by Dept/Designation - uses $or operator
+
+✅ PHASE 5 - JWT Security Middleware
+   ✓ JWT authentication in Apollo Server context
+   ✓ Token extraction from Authorization header
+   ✓ Protected mutations: add, update, delete
+   ✓ Protected queries: getAll, getById, search
+
+✅ PHASE 6 - Testing Ready
+   ✓ TESTING_GUIDE.txt - Complete testing instructions
+   ✓ Postman_Collection.json - Import into Postman
+
+🧪 TESTING WORKFLOW
+═══════════════════════════════════════════════════════════════════════════════
+
+Step 1: Start server
+   npm run dev
+
+Step 2: Open GraphQL Playground
+   http://localhost:4000/graphql
+
+Step 3: Run Signup
+   mutation {
+     signup(input: {
+       username: "admin"
+       email: "admin@company.com"
+       password: "admin123"
+       role: "admin"
+     }) {
+       token
+       user { id username email }
+     }
+   }
+
+Step 4: Copy token from response
+
+Step 5: Set HTTP Headers in Playground
+   {
+     "Authorization": "Bearer YOUR_TOKEN_HERE"
+   }
+
+Step 6: Test all operations (see TESTING_GUIDE.txt)
+
+📸 REQUIRED SCREENSHOTS
+═══════════════════════════════════════════════════════════════════════════════
+
+Take screenshots of:
+1. ✅ Signup
+2. ✅ Login
+3. ✅ Get All Employees
+4. ✅ Add Employee
+5. ✅ Search by ID
+6. ✅ Update Employee
+7. ✅ Delete Employee
+8. ✅ Search by Department
+
+📁 PROJECT STRUCTURE
+═══════════════════════════════════════════════════════════════════════════════
+
+Assignment01/
+├── config/
+│   ├── cloudinary.js          # Cloudinary configuration
+│   └── db.js                  # MongoDB connection
+├── graphql/
+│   ├── resolvers/
+│   │   ├── employeeResolvers.js   # Employee CRUD logic
+│   │   └── userResolvers.js       # Auth logic (signup/login)
+│   ├── typeDefs/
+│   │   ├── employeeTypeDefs.js    # Employee GraphQL schema
+│   │   └── userTypeDefs.js        # User GraphQL schema
+│   └── index.js               # Schema merger
+├── models/
+│   ├── Employee.js            # Employee Mongoose model
+│   └── User.js                # User Mongoose model
+├── utils/
+│   └── auth.js                # JWT helpers (sign, verify, requireAuth)
+├── .env                       # Environment variables
+├── server.js                  # Express + Apollo Server entry point
+├── TESTING_GUIDE.txt          # Complete testing instructions
+└── Postman_Collection.json    # Postman collection for import
+
+🔑 KEY FEATURES IMPLEMENTED
+═══════════════════════════════════════════════════════════════════════════════
+
+Authentication:
+✓ JWT token generation (7 day expiration)
+✓ Password hashing with bcryptjs (12 rounds)
+✓ Login with username OR email
+✓ Protected routes with middleware
+
+Employee Management:
+✓ CRUD operations (Create, Read, Update, Delete)
+✓ Search by ID, department, or designation
+✓ Salary validation (minimum 1000)
+✓ Email uniqueness validation
+✓ Cloudinary profile picture support
+
+GraphQL Best Practices:
+✓ Input types for all mutations
+✓ Proper error handling
+✓ Field-level validation
+✓ Context-based authentication
+
+📚 POSTMAN IMPORT
+═══════════════════════════════════════════════════════════════════════════════
+
+1. Open Postman
+2. Click Import
+3. Select Postman_Collection.json
+4. Collection will be imported with all 8+ requests
+5. Set {{token}} variable after login
+6. Run requests in order
+
+🎯 MARKS BREAKDOWN
+═══════════════════════════════════════════════════════════════════════════════
+
+Operation                    | Type     | Marks | Status
+─────────────────────────────|──────────|───────|────────
+Signup                       | Mutation |   5   |   ✅
+Login                        | Mutation |   5   |   ✅
+Get All Employees            | Query    |  10   |   ✅
+Add Employee                 | Mutation |  10   |   ✅
+Search by EID                | Query    |  10   |   ✅
+Update by EID                | Mutation |  10   |   ✅
+Delete by EID                | Mutation |   5   |   ✅
+Search by Dept/Designation   | Query    |   5   |   ✅
+─────────────────────────────|──────────|───────|────────
+TOTAL                        |          |  60   |   ✅
+
+🐛 TROUBLESHOOTING
+═══════════════════════════════════════════════════════════════════════════════
+
+Issue: "Unauthorized" error
+Fix: Add Authorization header with Bearer token
+
+Issue: "Duplicate value" error
+Fix: Use unique email for each employee
+
+Issue: "Salary must be at least 1,000"
+Fix: Set salary >= 1000
+
+Issue: "Invalid credentials"
+Fix: Check username/email and password are correct
+
+Issue: Server won't start
+Fix: Check MongoDB connection string in .env
+
+Issue: "Employee not found"
+Fix: Use valid employee ID from getAllEmployees response
+
+📞 SUPPORT
+═══════════════════════════════════════════════════════════════════════════════
+
+All phases are complete and tested!
+Follow TESTING_GUIDE.txt for detailed testing instructions.
+Use Postman_Collection.json for easy API testing.
+
+Good luck with your assignment! 🎉

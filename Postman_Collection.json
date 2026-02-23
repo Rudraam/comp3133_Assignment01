@@ -1,0 +1,279 @@
+{
+  "info": {
+    "name": "Employee Management System - GraphQL API",
+    "description": "COMP3133 Assignment 01 - Complete GraphQL API Testing",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:4000/graphql",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Signup",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "graphql",
+          "graphql": {
+            "query": "mutation Signup($input: SignupInput!) {\n  signup(input: $input) {\n    token\n    user {\n      id\n      username\n      email\n      role\n      createdAt\n    }\n  }\n}",
+            "variables": "{\n  \"input\": {\n    \"username\": \"admin\",\n    \"email\": \"admin@company.com\",\n    \"password\": \"admin123\",\n    \"role\": \"admin\"\n  }\n}"
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}",
+          "host": ["{{baseUrl}}"]
+        }
+      }
+    },
+    {
+      "name": "2. Login (Username)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "graphql",
+          "graphql": {
+            "query": "mutation Login($input: LoginInput!) {\n  login(input: $input) {\n    token\n    user {\n      id\n      username\n      email\n      role\n    }\n  }\n}",
+            "variables": "{\n  \"input\": {\n    \"username\": \"admin\",\n    \"password\": \"admin123\"\n  }\n}"
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}",
+          "host": ["{{baseUrl}}"]
+        }
+      }
+    },
+    {
+      "name": "2b. Login (Email)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "graphql",
+          "graphql": {
+            "query": "mutation Login($input: LoginInput!) {\n  login(input: $input) {\n    token\n    user {\n      id\n      username\n      email\n      role\n    }\n  }\n}",
+            "variables": "{\n  \"input\": {\n    \"email\": \"admin@company.com\",\n    \"password\": \"admin123\"\n  }\n}"
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}",
+          "host": ["{{baseUrl}}"]
+        }
+      }
+    },
+    {
+      "name": "3. Add Employee",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "graphql",
+          "graphql": {
+            "query": "mutation AddEmployee($input: AddEmployeeInput!) {\n  addEmployee(input: $input) {\n    id\n    first_name\n    last_name\n    full_name\n    email\n    gender\n    designation\n    department\n    salary\n    date_of_joining\n    is_active\n    createdAt\n  }\n}",
+            "variables": "{\n  \"input\": {\n    \"first_name\": \"John\",\n    \"last_name\": \"Doe\",\n    \"email\": \"john.doe@company.com\",\n    \"gender\": \"Male\",\n    \"designation\": \"Software Engineer\",\n    \"department\": \"Engineering\",\n    \"date_of_joining\": \"2024-01-15\",\n    \"salary\": 65000\n  }\n}"
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}",
+          "host": ["{{baseUrl}}"]
+        }
+      }
+    },
+    {
+      "name": "4. Get All Employees",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "graphql",
+          "graphql": {
+            "query": "query GetAllEmployees {\n  getAllEmployees {\n    id\n    first_name\n    last_name\n    full_name\n    email\n    gender\n    designation\n    department\n    salary\n    date_of_joining\n    is_active\n    createdAt\n    updatedAt\n  }\n}",
+            "variables": ""
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}",
+          "host": ["{{baseUrl}}"]
+        }
+      }
+    },
+    {
+      "name": "5. Search by Employee ID",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "graphql",
+          "graphql": {
+            "query": "query GetEmployeeById($id: ID!) {\n  getEmployeeById(id: $id) {\n    id\n    first_name\n    last_name\n    full_name\n    email\n    gender\n    designation\n    department\n    salary\n    date_of_joining\n    profile_picture {\n      url\n      public_id\n    }\n    is_active\n    createdAt\n    updatedAt\n  }\n}",
+            "variables": "{\n  \"id\": \"PASTE_EMPLOYEE_ID_HERE\"\n}"
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}",
+          "host": ["{{baseUrl}}"]
+        }
+      }
+    },
+    {
+      "name": "6. Update Employee",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "graphql",
+          "graphql": {
+            "query": "mutation UpdateEmployee($id: ID!, $input: UpdateEmployeeInput!) {\n  updateEmployee(id: $id, input: $input) {\n    id\n    first_name\n    last_name\n    full_name\n    designation\n    department\n    salary\n    updatedAt\n  }\n}",
+            "variables": "{\n  \"id\": \"PASTE_EMPLOYEE_ID_HERE\",\n  \"input\": {\n    \"designation\": \"Senior Software Engineer\",\n    \"salary\": 75000\n  }\n}"
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}",
+          "host": ["{{baseUrl}}"]
+        }
+      }
+    },
+    {
+      "name": "7. Delete Employee",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "graphql",
+          "graphql": {
+            "query": "mutation DeleteEmployee($id: ID!) {\n  deleteEmployee(id: $id)\n}",
+            "variables": "{\n  \"id\": \"PASTE_EMPLOYEE_ID_HERE\"\n}"
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}",
+          "host": ["{{baseUrl}}"]
+        }
+      }
+    },
+    {
+      "name": "8. Search by Department",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "graphql",
+          "graphql": {
+            "query": "query SearchEmployees($department: String, $designation: String) {\n  searchEmployees(department: $department, designation: $designation) {\n    id\n    first_name\n    last_name\n    full_name\n    email\n    designation\n    department\n    salary\n  }\n}",
+            "variables": "{\n  \"department\": \"Engineering\"\n}"
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}",
+          "host": ["{{baseUrl}}"]
+        }
+      }
+    },
+    {
+      "name": "8b. Search by Designation",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "graphql",
+          "graphql": {
+            "query": "query SearchEmployees($department: String, $designation: String) {\n  searchEmployees(department: $department, designation: $designation) {\n    id\n    full_name\n    designation\n    department\n    salary\n  }\n}",
+            "variables": "{\n  \"designation\": \"Manager\"\n}"
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}",
+          "host": ["{{baseUrl}}"]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,600 @@
+═══════════════════════════════════════════════════════════════════════════════
+  PHASE 6 — TESTING GUIDE
+  Employee Management System - GraphQL API
+═══════════════════════════════════════════════════════════════════════════════
+
+📍 GraphQL Endpoint: http://localhost:4000/graphql
+
+🔧 Start Server:
+   npm run dev
+
+═══════════════════════════════════════════════════════════════════════════════
+  1️⃣  SIGNUP (Mutation)
+═══════════════════════════════════════════════════════════════════════════════
+
+mutation {
+  signup(input: {
+    username: "admin"
+    email: "admin@company.com"
+    password: "admin123"
+    role: "admin"
+  }) {
+    token
+    user {
+      id
+      username
+      email
+      role
+      createdAt
+    }
+  }
+}
+
+✅ Expected Response:
+{
+  "data": {
+    "signup": {
+      "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+      "user": {
+        "id": "...",
+        "username": "admin",
+        "email": "admin@company.com",
+        "role": "admin",
+        "createdAt": "2024-..."
+      }
+    }
+  }
+}
+
+📸 SCREENSHOT: Save the token for next requests!
+
+═══════════════════════════════════════════════════════════════════════════════
+  2️⃣  LOGIN (Mutation) - Using Username
+═══════════════════════════════════════════════════════════════════════════════
+
+mutation {
+  login(input: {
+    username: "admin"
+    password: "admin123"
+  }) {
+    token
+    user {
+      id
+      username
+      email
+      role
+    }
+  }
+}
+
+✅ Expected Response:
+{
+  "data": {
+    "login": {
+      "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+      "user": {
+        "id": "...",
+        "username": "admin",
+        "email": "admin@company.com",
+        "role": "admin"
+      }
+    }
+  }
+}
+
+📸 SCREENSHOT: Login with username
+
+───────────────────────────────────────────────────────────────────────────────
+  2️⃣b  LOGIN - Using Email (Alternative)
+───────────────────────────────────────────────────────────────────────────────
+
+mutation {
+  login(input: {
+    email: "admin@company.com"
+    password: "admin123"
+  }) {
+    token
+    user {
+      id
+      username
+      email
+    }
+  }
+}
+
+📸 SCREENSHOT: Login with email
+
+═══════════════════════════════════════════════════════════════════════════════
+  🔐 SET AUTHORIZATION HEADER (Required for all operations below)
+═══════════════════════════════════════════════════════════════════════════════
+
+GraphiQL / Apollo Sandbox:
+{
+  "Authorization": "Bearer YOUR_TOKEN_HERE"
+}
+
+Postman:
+Headers Tab:
+  Key: Authorization
+  Value: Bearer YOUR_TOKEN_HERE
+
+═══════════════════════════════════════════════════════════════════════════════
+  3️⃣  ADD EMPLOYEE (Mutation)
+═══════════════════════════════════════════════════════════════════════════════
+
+mutation {
+  addEmployee(input: {
+    first_name: "John"
+    last_name: "Doe"
+    email: "john.doe@company.com"
+    gender: "Male"
+    designation: "Software Engineer"
+    department: "Engineering"
+    date_of_joining: "2024-01-15"
+    salary: 65000
+  }) {
+    id
+    first_name
+    last_name
+    full_name
+    email
+    gender
+    designation
+    department
+    salary
+    date_of_joining
+    is_active
+    createdAt
+  }
+}
+
+✅ Expected Response:
+{
+  "data": {
+    "addEmployee": {
+      "id": "...",
+      "first_name": "John",
+      "last_name": "Doe",
+      "full_name": "John Doe",
+      "email": "john.doe@company.com",
+      "gender": "Male",
+      "designation": "Software Engineer",
+      "department": "Engineering",
+      "salary": 65000,
+      "date_of_joining": "2024-01-15T00:00:00.000Z",
+      "is_active": true,
+      "createdAt": "..."
+    }
+  }
+}
+
+📸 SCREENSHOT: Save the employee ID for next requests!
+
+───────────────────────────────────────────────────────────────────────────────
+  Add More Employees for Testing
+───────────────────────────────────────────────────────────────────────────────
+
+mutation {
+  addEmployee(input: {
+    first_name: "Jane"
+    last_name: "Smith"
+    email: "jane.smith@company.com"
+    gender: "Female"
+    designation: "Senior Developer"
+    department: "Engineering"
+    date_of_joining: "2023-06-01"
+    salary: 75000
+  }) {
+    id
+    full_name
+    department
+    designation
+  }
+}
+
+mutation {
+  addEmployee(input: {
+    first_name: "Mike"
+    last_name: "Johnson"
+    email: "mike.johnson@company.com"
+    gender: "Male"
+    designation: "HR Manager"
+    department: "Human Resources"
+    date_of_joining: "2022-03-15"
+    salary: 55000
+  }) {
+    id
+    full_name
+    department
+    designation
+  }
+}
+
+mutation {
+  addEmployee(input: {
+    first_name: "Sarah"
+    last_name: "Williams"
+    email: "sarah.williams@company.com"
+    gender: "Female"
+    designation: "Product Manager"
+    department: "Product"
+    date_of_joining: "2023-09-01"
+    salary: 80000
+  }) {
+    id
+    full_name
+    department
+    designation
+  }
+}
+
+═══════════════════════════════════════════════════════════════════════════════
+  4️⃣  GET ALL EMPLOYEES (Query)
+═══════════════════════════════════════════════════════════════════════════════
+
+query {
+  getAllEmployees {
+    id
+    first_name
+    last_name
+    full_name
+    email
+    gender
+    designation
+    department
+    salary
+    date_of_joining
+    is_active
+    createdAt
+    updatedAt
+  }
+}
+
+✅ Expected Response:
+{
+  "data": {
+    "getAllEmployees": [
+      {
+        "id": "...",
+        "first_name": "Sarah",
+        "last_name": "Williams",
+        "full_name": "Sarah Williams",
+        "email": "sarah.williams@company.com",
+        "gender": "Female",
+        "designation": "Product Manager",
+        "department": "Product",
+        "salary": 80000,
+        "date_of_joining": "2023-09-01T00:00:00.000Z",
+        "is_active": true,
+        "createdAt": "...",
+        "updatedAt": "..."
+      },
+      // ... more employees
+    ]
+  }
+}
+
+📸 SCREENSHOT: All employees list
+
+═══════════════════════════════════════════════════════════════════════════════
+  5️⃣  SEARCH BY EMPLOYEE ID (Query)
+═══════════════════════════════════════════════════════════════════════════════
+
+query {
+  getEmployeeById(id: "PASTE_EMPLOYEE_ID_HERE") {
+    id
+    first_name
+    last_name
+    full_name
+    email
+    gender
+    designation
+    department
+    salary
+    date_of_joining
+    profile_picture {
+      url
+      public_id
+    }
+    is_active
+    createdAt
+    updatedAt
+  }
+}
+
+✅ Expected Response:
+{
+  "data": {
+    "getEmployeeById": {
+      "id": "...",
+      "first_name": "John",
+      "last_name": "Doe",
+      "full_name": "John Doe",
+      "email": "john.doe@company.com",
+      "gender": "Male",
+      "designation": "Software Engineer",
+      "department": "Engineering",
+      "salary": 65000,
+      "date_of_joining": "2024-01-15T00:00:00.000Z",
+      "profile_picture": null,
+      "is_active": true,
+      "createdAt": "...",
+      "updatedAt": "..."
+    }
+  }
+}
+
+📸 SCREENSHOT: Single employee details
+
+═══════════════════════════════════════════════════════════════════════════════
+  6️⃣  UPDATE EMPLOYEE (Mutation)
+═══════════════════════════════════════════════════════════════════════════════
+
+mutation {
+  updateEmployee(
+    id: "PASTE_EMPLOYEE_ID_HERE"
+    input: {
+      designation: "Senior Software Engineer"
+      salary: 75000
+      department: "Engineering"
+    }
+  ) {
+    id
+    first_name
+    last_name
+    full_name
+    designation
+    department
+    salary
+    updatedAt
+  }
+}
+
+✅ Expected Response:
+{
+  "data": {
+    "updateEmployee": {
+      "id": "...",
+      "first_name": "John",
+      "last_name": "Doe",
+      "full_name": "John Doe",
+      "designation": "Senior Software Engineer",
+      "department": "Engineering",
+      "salary": 75000,
+      "updatedAt": "..."
+    }
+  }
+}
+
+📸 SCREENSHOT: Updated employee
+
+═══════════════════════════════════════════════════════════════════════════════
+  7️⃣  DELETE EMPLOYEE (Mutation)
+═══════════════════════════════════════════════════════════════════════════════
+
+mutation {
+  deleteEmployee(id: "PASTE_EMPLOYEE_ID_HERE")
+}
+
+✅ Expected Response:
+{
+  "data": {
+    "deleteEmployee": "Employee \"John Doe\" has been successfully deleted."
+  }
+}
+
+📸 SCREENSHOT: Delete confirmation message
+
+═══════════════════════════════════════════════════════════════════════════════
+  8️⃣  SEARCH BY DEPARTMENT (Query)
+═══════════════════════════════════════════════════════════════════════════════
+
+query {
+  searchEmployees(department: "Engineering") {
+    id
+    first_name
+    last_name
+    full_name
+    email
+    designation
+    department
+    salary
+  }
+}
+
+✅ Expected Response:
+{
+  "data": {
+    "searchEmployees": [
+      {
+        "id": "...",
+        "first_name": "Jane",
+        "last_name": "Smith",
+        "full_name": "Jane Smith",
+        "email": "jane.smith@company.com",
+        "designation": "Senior Developer",
+        "department": "Engineering",
+        "salary": 75000
+      }
+      // ... more Engineering employees
+    ]
+  }
+}
+
+📸 SCREENSHOT: Search by department
+
+───────────────────────────────────────────────────────────────────────────────
+  8️⃣b  SEARCH BY DESIGNATION (Query)
+───────────────────────────────────────────────────────────────────────────────
+
+query {
+  searchEmployees(designation: "HR Manager") {
+    id
+    full_name
+    designation
+    department
+    salary
+  }
+}
+
+📸 SCREENSHOT: Search by designation
+
+───────────────────────────────────────────────────────────────────────────────
+  8️⃣c  SEARCH BY DEPARTMENT OR DESIGNATION (Query)
+───────────────────────────────────────────────────────────────────────────────
+
+query {
+  searchEmployees(department: "Product", designation: "Manager") {
+    id
+    full_name
+    designation
+    department
+  }
+}
+
+📸 SCREENSHOT: Search with OR logic
+
+═══════════════════════════════════════════════════════════════════════════════
+  🧪 POSTMAN SETUP
+═══════════════════════════════════════════════════════════════════════════════
+
+1. Create New Request
+   - Method: POST
+   - URL: http://localhost:4000/graphql
+
+2. Headers Tab:
+   Key: Content-Type
+   Value: application/json
+
+   Key: Authorization
+   Value: Bearer YOUR_TOKEN_HERE
+
+3. Body Tab:
+   - Select: raw
+   - Type: JSON
+
+4. Body Format:
+{
+  "query": "mutation { signup(input: { username: \"admin\", email: \"admin@company.com\", password: \"admin123\", role: \"admin\" }) { token user { id username email } } }"
+}
+
+OR with variables:
+
+{
+  "query": "mutation Signup($input: SignupInput!) { signup(input: $input) { token user { id username email } } }",
+  "variables": {
+    "input": {
+      "username": "admin",
+      "email": "admin@company.com",
+      "password": "admin123",
+      "role": "admin"
+    }
+  }
+}
+
+═══════════════════════════════════════════════════════════════════════════════
+  ❌ ERROR TESTING (Important for Validation)
+═══════════════════════════════════════════════════════════════════════════════
+
+1. Test without Authorization:
+   - Remove Authorization header
+   - Try getAllEmployees
+   - Expected: "Unauthorized: Please log in to access this resource."
+
+2. Test duplicate email:
+   - Try to add employee with existing email
+   - Expected: "Duplicate value: an employee with this email already exists."
+
+3. Test invalid salary:
+mutation {
+  addEmployee(input: {
+    first_name: "Test"
+    last_name: "User"
+    email: "test@company.com"
+    gender: "Male"
+    designation: "Intern"
+    department: "Engineering"
+    date_of_joining: "2024-01-01"
+    salary: 500
+  }) {
+    id
+  }
+}
+   - Expected: "Validation failed: Salary must be at least 1,000"
+
+4. Test invalid credentials:
+mutation {
+  login(input: {
+    username: "wronguser"
+    password: "wrongpass"
+  }) {
+    token
+  }
+}
+   - Expected: "Invalid credentials."
+
+═══════════════════════════════════════════════════════════════════════════════
+  📸 REQUIRED SCREENSHOTS CHECKLIST
+═══════════════════════════════════════════════════════════════════════════════
+
+✔ 1. Signup - Show token and user object
+✔ 2. Login - Show successful authentication
+✔ 3. Get All Employees - Show list of employees
+✔ 4. Add Employee - Show created employee
+✔ 5. Search by ID - Show single employee details
+✔ 6. Update Employee - Show updated fields
+✔ 7. Delete Employee - Show success message
+✔ 8. Search by Department - Show filtered results
+
+BONUS Screenshots:
+✔ Login with email (instead of username)
+✔ Search by designation
+✔ Error: Unauthorized access (no token)
+✔ Error: Duplicate email validation
+✔ Error: Salary validation (< 1000)
+
+═══════════════════════════════════════════════════════════════════════════════
+  🎯 TESTING TIPS
+═══════════════════════════════════════════════════════════════════════════════
+
+1. Always start with Signup → Login → Get Token
+2. Copy token and add to Authorization header for all protected operations
+3. Test in this order: Add → Get All → Search → Update → Delete
+4. Take clear screenshots showing:
+   - Request (query/mutation)
+   - Response (data)
+   - Headers (Authorization token)
+5. Test error cases to show validation works
+6. Use GraphiQL for quick testing, Postman for detailed screenshots
+
+═══════════════════════════════════════════════════════════════════════════════
+  ✅ PHASE 5 - JWT MIDDLEWARE (Already Implemented)
+═══════════════════════════════════════════════════════════════════════════════
+
+JWT Authentication is already implemented in:
+- server.js (context middleware)
+- utils/auth.js (getUser, signToken, requireAuth)
+
+Protected Operations:
+✅ addEmployee
+✅ updateEmployee
+✅ deleteEmployee
+✅ getAllEmployees
+✅ getEmployeeById
+✅ searchEmployees
+
+Public Operations:
+✅ signup
+✅ login
+
+═══════════════════════════════════════════════════════════════════════════════
+  🚀 READY TO TEST!
+═══════════════════════════════════════════════════════════════════════════════
+
+Start server: npm run dev
+Open: http://localhost:4000/graphql
+Follow the queries above in order
+Take screenshots of each operation
+Submit with your assignment!
+
+Good luck! 🎉
